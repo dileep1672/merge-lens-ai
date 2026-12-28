@@ -1,10 +1,11 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "dileep-merge-lens"
-version = "0.2.0rc1"
+version = "0.2.0rc2"
+license = "MIT"
 description = "Review Git merge conflict suggestions locally"
 readme = "README.md"
 requires-python = ">=3.11"

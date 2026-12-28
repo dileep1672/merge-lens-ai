@@ -1,0 +1,18 @@
+{
+  "name":"merge-lens-preview",
+  "publisher":"dileep1672",
+  "displayName":"Merge Lens Preview",
+  "description":"Compare a saved conflict with a local Merge Lens suggestion.",
+  "version":"0.2.0",
+  "license":"MIT",
+  "repository":"https://github.com/dileep1672/merge-lens-ai",
+  "engines":{"vscode":"^1.85.0"},
+  "main":"./extension.js",
+  "capabilities":{"untrustedWorkspaces":{"supported":false}},
+  "contributes":{
+    "commands":[{"command":"mergeLens.preview","title":"Merge Lens: Preview Conflict Resolution"}],
+    "configuration":{"title":"Merge Lens","properties":{
+      "mergeLens.executable":{"type":"string","default":"","scope":"machine","description":"Absolute path to the installed merge-lens CLI."}
+    }}
+  }
+}

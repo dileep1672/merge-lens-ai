@@ -21,3 +21,17 @@ jobs:
       - run: python -m pip install .
       - run: python -m unittest -v
       - run: merge-lens example.txt --choose ours
+  safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install bandit build
+      - run: bandit -r merge_lens -ll
+      - run: node --check vscode/extension.js
+      - run: python -m build
+      - run: pip install dist/*.whl && merge-lens example.txt --choose theirs

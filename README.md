@@ -1,6 +1,6 @@
 # Merge Lens
 
-**Review Git merge conflicts locally · Python 3.11+ · Linux · 0.2.0rc1**
+**Review Git merge conflicts locally · Python 3.11+ · Linux · 0.2.0rc2**
 
 One branch increases a timeout. Another adds retries. Taking either side loses an edit. Merge Lens compares the branches, shows a proposed diff and lets you decide which files to change. It never stages, commits or runs generated code.
 
@@ -77,3 +77,19 @@ flowchart LR
 ~~~
 
 [Read the model comparison](BENCHMARK.md) for examples of lost edits and the limits of syntax checks.
+
+## Release candidate and editor preview
+
+[Watch the 21-second demo](https://dileep1672.github.io/#demo) · [Download RC2](https://github.com/dileep1672/merge-lens-ai/releases/tag/v0.2.0-rc.2) · [VS Code setup](vscode/README.md)
+
+Download the wheel and VSIX from the release. In a Python 3.11+ virtual environment run the following from your download directory.
+
+~~~sh
+python -m pip install ./dileep_merge_lens-0.2.0rc2-py3-none-any.whl
+which merge-lens
+code --install-extension ./merge-lens-preview-0.2.0.vsix
+~~~
+
+Set the VS Code user setting `mergeLens.executable` to the printed absolute path. Open a saved file with conflict markers and run **Merge Lens: Preview Conflict Resolution**. The right pane is an unsaved document.
+
+In a [historical replay](BENCHMARK.md#historical-merge-replay), only one of five suggestions matched the final file's syntax tree. Use this prerelease for supervised review. Run your tests before accepting any edit.
