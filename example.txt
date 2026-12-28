@@ -1,0 +1,8 @@
+def fetch(url):
+<<<<<<< HEAD
+    return get(url, timeout=10)
+||||||| base
+    return get(url, timeout=5)
+=======
+    return get(url, timeout=5, retries=3)
+>>>>>>> retry
